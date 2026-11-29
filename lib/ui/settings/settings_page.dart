@@ -224,20 +224,20 @@ class _AppearancePageState extends State<AppearancePage> {
         children: [
           _Group(title: '主题', children: [
             _ChoiceRow(label: '主题', value: _theme, options: const ['跟随系统', '浅色', '深色'], onChanged: (v) => setState(() => _theme = v)),
-            _SwitchRow(label: '歌曲动态主题色', subtitle: '根据当前歌曲封面动态更换强调色', value: true, onChanged: (_) {}),
+            _SwitchRow(label: '歌曲动态主题色', subtitle: '根据当前歌曲封面动态更换强调色', value: true, onChanged: (v) {}),
           ]),
           const SizedBox(height: 18),
           _Group(title: '歌单', children: [
-            _ChoiceRow(label: '歌单封面样式', value: '组合图片', options: const ['歌单封面', '第一首歌曲封面', '组合图片'], onChanged: (_) {}),
-            _SwitchRow(label: '显示歌单表头', subtitle: '在大屏设备上显示歌曲表格表头。', value: true, onChanged: (_) {}),
+            _ChoiceRow(label: '歌单封面样式', value: '组合图片', options: const ['歌单封面', '第一首歌曲封面', '组合图片'], onChanged: (v) {}),
+            _SwitchRow(label: '显示歌单表头', subtitle: '在大屏设备上显示歌曲表格表头。', value: true, onChanged: (v) {}),
           ]),
           const SizedBox(height: 18),
           _Group(title: '播放器', children: [
             _ChoiceRow(label: '播放器样式', value: _playerStyle, options: const ['Apple Music', '经典'], onChanged: (v) => setState(() => _playerStyle = v)),
-            _SwitchRow(label: '播放页保持屏幕常亮', value: true, onChanged: (_) {}),
+            _SwitchRow(label: '播放页保持屏幕常亮', value: true, onChanged: (v) {}),
             _SwitchRow(label: '加载原图封面', subtitle: '可用时请求完整分辨率封面。', value: _originalCover, onChanged: (v) => setState(() => _originalCover = v)),
             _ChoiceRow(label: '进度条样式', value: _progressStyle, options: const ['直线', '动态波浪'], onChanged: (v) => setState(() => _progressStyle = v)),
-            _ChoiceRow(label: '平板切换动画', value: '3D 翻转', options: const ['3D 翻转', '淡入淡出', '无'], onChanged: (_) {}),
+            _ChoiceRow(label: '平板切换动画', value: '3D 翻转', options: const ['3D 翻转', '淡入淡出', '无'], onChanged: (v) {}),
           ]),
         ],
       ),
@@ -338,7 +338,7 @@ class _GeneralPageState extends State<GeneralPage> {
         children: [
           _Group(title: '启动与导航', children: [
             _SwitchRow(label: '启动时继续上次页面', subtitle: '启动后回到最近使用的主标签页。', value: _restore, onChanged: (v) => setState(() => _restore = v)),
-            _ChoiceRow(label: '默认启动页面', value: '首页', options: const ['首页', '发现', '媒体库'], onChanged: (_)),
+            _ChoiceRow(label: '默认启动页面', value: '首页', options: const ['首页', '发现', '媒体库'], onChanged: (v) {}),
           ]),
           const SizedBox(height: 18),
           _Group(title: '剪贴板', children: [
@@ -418,7 +418,7 @@ class _LyricsSettingsPageState extends State<LyricsSettingsPage> {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 40),
         children: [
           _Group(title: '视觉样式', children: [
-            _ChoiceRow(label: '呈现方案', value: 'Apple', options: const ['Apple', 'EVA', 'TextPV', 'Skyline'], onChanged: (_)),
+            _ChoiceRow(label: '呈现方案', value: 'Apple', options: const ['Apple', 'EVA', 'TextPV', 'Skyline'], onChanged: (v) {}),
           ]),
           const SizedBox(height: 18),
           _Group(title: '内容', children: [
@@ -428,8 +428,8 @@ class _LyricsSettingsPageState extends State<LyricsSettingsPage> {
           const SizedBox(height: 18),
           _Group(title: '动画', children: [
             _SwitchRow(label: '焦点行发光', value: _glow, onChanged: (v) => setState(() => _glow = v)),
-            _SwitchRow(label: '焦点行升起', value: true, onChanged: (_) {}),
-            _SwitchRow(label: '长音强调', value: true, onChanged: (_) {}),
+            _SwitchRow(label: '焦点行升起', value: true, onChanged: (v) {}),
+            _SwitchRow(label: '长音强调', value: true, onChanged: (v) {}),
           ]),
         ],
       ),
@@ -463,9 +463,9 @@ class SourcePage extends StatelessWidget {
           _Group(title: '设置', children: [
             _NavRow(icon: Icons.explore_rounded, color: const Color(0xFF5B8DEF), label: '默认浏览音源', value: '网易云音乐', onTap: () {}),
             _NavRow(icon: Icons.search_rounded, color: const Color(0xFF5B8DEF), label: '默认搜索音源', value: '网易云音乐', onTap: () {}),
-            _SwitchRow(label: '启动时自动启用', value: true, onChanged: (_) {}),
-            _SwitchRow(label: '自动切换播放音源', value: false, onChanged: (_) {}),
-            _SwitchRow(label: '优先原始音源', value: true, onChanged: (_) {}),
+            _SwitchRow(label: '启动时自动启用', value: true, onChanged: (v) {}),
+            _SwitchRow(label: '自动切换播放音源', value: false, onChanged: (v) {}),
+            _SwitchRow(label: '优先原始音源', value: true, onChanged: (v) {}),
           ]),
         ],
       ),
