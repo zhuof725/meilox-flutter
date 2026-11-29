@@ -45,7 +45,8 @@ class PlayerEngine extends ChangeNotifier {
   String? _lastError;
 
   Stream<Duration> get positionStream => player.positionStream;
-  Stream<dynamic> get stateStream => player.playerState;
+  /// just_audio 的 PlayerState 与 Flutter 的 PlayerState 同名，外部用 playerStateStream 自行监听。
+  Stream<Object?> get playerStateStream => player.playerStateStream;
   Stream<Duration?> get durationStream => player.durationStream;
 
   static const _timeout = Duration(seconds: 10);
