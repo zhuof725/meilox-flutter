@@ -4,8 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../data/api.dart';
-import '../../data/player.dart' hide RepeatMode;
-import '../../data/player.dart' as core;
+import '../../data/player.dart';
 import '../widgets/common.dart';
 import '../icons.dart';
 import '../widgets/track_row.dart';
@@ -398,9 +397,9 @@ class _BottomToolbar extends StatelessWidget {
           GestureDetector(
             onTap: e.cycleRepeat,
             child: Icon(
-              e.repeat == core.RepeatMode.one ? Sf.repeatOne : Sf.repeatAll,
+              e.repeat == PlayRepeat.one ? Sf.repeatOne : Sf.repeatAll,
               size: 24,
-              color: e.repeat == core.RepeatMode.off ? Colors.white.withValues(alpha: 0.5) : Colors.white,
+              color: e.repeat == PlayRepeat.off ? Colors.white.withValues(alpha: 0.5) : Colors.white,
             ),
           ),
           GestureDetector(

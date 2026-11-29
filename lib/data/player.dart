@@ -7,7 +7,7 @@ import 'package:just_audio/just_audio.dart' hide PlayerState;
 import '../data/api.dart';
 import '../data/source_api.dart';
 
-enum RepeatMode { off, all, one }
+enum PlayRepeat { off, all, one }
 
 /// 全局播放状态（相当于 MeiloX 的 PlayerConnection + QueueManager）。
 class PlayerEngine extends ChangeNotifier {
@@ -22,7 +22,7 @@ class PlayerEngine extends ChangeNotifier {
   /// 队列来源（歌单/专辑名），显示在播放器的「继续播放 · 来自 …」。
   String queueSource = '';
   bool shuffle = false;
-  RepeatMode repeat = RepeatMode.all;
+  PlayRepeat repeat = PlayRepeat.all;
   String quality = '320k';
 
   final List<Map<String, dynamic>> history = [];
@@ -102,9 +102,9 @@ class PlayerEngine extends ChangeNotifier {
 
   Future<void> next() async {
     if (queue.isEmpty) return;
-    if (repeat == RepeatMode.one) return _load(currentId!, restart: true);
+    if (repeat == PlayRepeat.one) return _load(currentId!, restart: true);
     if (_index + 1 >= queue.length) {
-      if (repeat == RepeatMode.off) {
+      if (repeat == PlayRepeat.off) {
         await player.pause();
         return;
       }
@@ -153,8 +153,9 @@ class PlayerEngine extends ChangeNotifier {
   }
 
   void cycleRepeat() {
-    repeat = RepeatMode.values[(repeat.index + 1) % RepeatMode.values.length];
-    player.setLoopMode(repeat == RepeatMode.one ? LoopMode.one : LoopMode.off);
+    // off → all → one → off
+    repeat = PlayRepeat.values[(repeat.index + 1) % PlayRepeat.values.length];
+    player.setLoopMode(repeat == PlayRepeat.one ? LoopMode.one : LoopMode.off);
     notifyListeners();
   }
 
@@ -168,13 +169,13 @@ class PlayerEngine extends ChangeNotifier {
   }
 
   Future<void> _onCompleted() async {
-    if (repeat == RepeatMode.one) {
+    if (repeat == PlayRepeat.one) {
       await player.seek(Duration.zero);
       await player.play();
       return;
     }
     // 列表循环/顺序
-    if (_index + 1 < queue.length || repeat == RepeatMode.all) {
+    if (_index + 1 < queue.length || repeat == PlayRepeat.all) {
       await next();
     } else {
       await player.pause();
