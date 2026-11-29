@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart' hide PlayerState;
-import 'package:just_audio/just_audio.dart' as ja show PlayerState;
 
 import '../data/api.dart';
 import '../data/source_api.dart';
@@ -46,7 +45,7 @@ class PlayerEngine extends ChangeNotifier {
   String? _lastError;
 
   Stream<Duration> get positionStream => player.positionStream;
-  Stream<ja.PlayerState> get stateStream => player.playerState;
+  Stream<PlayerState> get stateStream => player.playerState;
   Stream<Duration?> get durationStream => player.durationStream;
 
   static const _timeout = Duration(seconds: 10);
@@ -59,6 +58,9 @@ class PlayerEngine extends ChangeNotifier {
       notifyListeners();
     });
   }
+
+  /// 让底栏 / 迷你播放器等共享监听者重新构建。
+  void notify() => notifyListeners();
 
   void setQuality(String q) {
     quality = q;
