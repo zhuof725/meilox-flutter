@@ -4,6 +4,7 @@ import '../../data/api.dart';
 import '../../data/player.dart';
 import '../player/player_view.dart';
 import '../icons.dart';
+import '../widgets/glass.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/track_row.dart';
@@ -263,13 +264,11 @@ class _RoundIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+      child: GlassSurface(
+        oval: true,
         width: 40,
         height: 40,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: AppColors.surface(context).withValues(alpha: 0.8),
-        ),
+        variant: GlassVariant.clear,
         child: Icon(icon, size: 22, color: AppColors.label(context)),
       ),
     );

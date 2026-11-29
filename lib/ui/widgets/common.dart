@@ -1,11 +1,11 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter/material.dart';
 
-import '../theme.dart';
 import '../icons.dart';
+import '../theme.dart';
+import 'glass.dart';
 
 /// 页面顶部右侧的「药丸」控件：迷你音乐按钮 + 头像（首页/媒体库右上角）。
+/// LiquidLens Clear 变体：浮在封面 / 内容之上，边缘折射 + 运动高光。
 class TopPillButton extends StatelessWidget {
   const TopPillButton({
     super.key,
@@ -22,60 +22,40 @@ class TopPillButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(30),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-        child: Container(
-          height: 46,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          decoration: BoxDecoration(
-            color: dark ? const Color(0xFF1C1C1E).withValues(alpha: 0.86) : Colors.white.withValues(alpha: 0.92),
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(color: dark ? const Color(0x1FFFFFFF) : const Color(0x14000000), width: 0.6),
-          ),
+    return GestureDetector(
+      onTap: onTap,
+      child: GlassSurface(
+        height: 46,
+        radius: 24,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              GestureDetector(
-                onTap: onTap,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: Row(
-                    children: [
-                      Icon(Sf.list, size: 19, color: AppColors.label(context)),
-                      const SizedBox(width: 3),
-                      Icon(Sf.music, size: 17, color: AppColors.label(context)),
-                    ],
-                  ),
-                ),
+              Row(
+                children: [
+                  Icon(Sf.list, size: 19, color: AppColors.label(context)),
+                  const SizedBox(width: 3),
+                  Icon(Sf.music, size: 17, color: AppColors.label(context)),
+                ],
               ),
               if (showMenu) ...[
-                const SizedBox(width: 8),
+                const SizedBox(width: 14),
                 GestureDetector(
                   onTap: onMenuTap,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: Icon(Sf.line3, size: 20, color: AppColors.label(context)),
-                  ),
+                  child: Icon(Sf.line3, size: 20, color: AppColors.label(context)),
                 ),
               ],
-              const SizedBox(width: 6),
-              GestureDetector(
-                onTap: onTap,
-                child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.defaultAccent,
-                    image: avatarUrl.isEmpty ? null : DecorationImage(image: NetworkImage(avatarUrl), fit: BoxFit.cover),
-                  ),
-                  child: avatarUrl.isEmpty
-                      ? const Icon(Icons.person, size: 18, color: Colors.white)
-                      : null,
+              const SizedBox(width: 12),
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.defaultAccent,
+                  image: avatarUrl.isEmpty ? null : DecorationImage(image: NetworkImage(avatarUrl), fit: BoxFit.cover),
                 ),
+                child: avatarUrl.isEmpty ? const Icon(Icons.person, size: 18, color: Colors.white) : null,
               ),
             ],
           ),

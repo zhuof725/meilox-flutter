@@ -6,6 +6,7 @@ import '../../data/api.dart';
 import '../../data/player.dart';
 import '../player/player_view.dart';
 import '../icons.dart';
+import '../widgets/glass.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/track_row.dart';
@@ -232,18 +233,14 @@ class _GlassCircle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = accent || Theme.of(context).brightness == Brightness.dark;
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+      child: GlassSurface(
+        oval: true,
         width: size,
         height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: dark ? Colors.white.withValues(alpha: 0.16) : AppColors.surface(context).withValues(alpha: 0.85),
-          border: Border.all(color: dark ? Colors.white.withValues(alpha: 0.16) : Colors.black.withValues(alpha: 0.06), width: 0.6),
-        ),
-        child: Icon(icon, size: 22, color: dark ? Colors.white : AppColors.label(context)),
+        variant: GlassVariant.clear,
+        child: Icon(icon, size: 22, color: Colors.white),
       ),
     );
   }
@@ -257,16 +254,13 @@ class _DualGlass extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = accent || Theme.of(context).brightness == Brightness.dark;
-    return Container(
+    return GlassSurface(
+      variant: GlassVariant.clear,
       height: 40,
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        color: dark ? Colors.white.withValues(alpha: 0.16) : AppColors.surface(context).withValues(alpha: 0.85),
-        border: Border.all(color: dark ? Colors.white.withValues(alpha: 0.16) : Colors.black.withValues(alpha: 0.06), width: 0.6),
-      ),
-      child: Row(
+      radius: 20,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           GestureDetector(
@@ -274,18 +268,19 @@ class _DualGlass extends StatelessWidget {
             child: SizedBox(
               width: 34,
               height: 40,
-              child: Icon(Icons.search_rounded, size: 21, color: dark ? Colors.white : AppColors.label(context)),
+              child: const Icon(Icons.search_rounded, size: 21, color: Colors.white),
             ),
           ),
           GestureDetector(
             onTap: onMore,
-            child: SizedBox(
+            child: const SizedBox(
               width: 34,
               height: 40,
-              child: Icon(Icons.more_horiz_rounded, size: 21, color: dark ? Colors.white : AppColors.label(context)),
+              child: Icon(Icons.more_horiz_rounded, size: 21, color: Colors.white),
             ),
           ),
         ],
+        ),
       ),
     );
   }

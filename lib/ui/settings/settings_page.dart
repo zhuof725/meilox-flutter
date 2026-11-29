@@ -7,6 +7,7 @@ import '../player/player_view.dart';
 import '../icons.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/glass.dart';
 
 /// 设置页（原项目 SettingScreen + 各子页）
 class SettingsPage extends StatefulWidget {
@@ -225,6 +226,19 @@ class _AppearancePageState extends State<AppearancePage> {
           _Group(title: '主题', children: [
             _ChoiceRow(label: '主题', value: _theme, options: const ['跟随系统', '浅色', '深色'], onChanged: (v) => setState(() => _theme = v)),
             _SwitchRow(label: '歌曲动态主题色', subtitle: '根据当前歌曲封面动态更换强调色', value: true, onChanged: (v) {}),
+          ]),
+          const SizedBox(height: 18),
+          _Group(title: '液态玻璃', children: [
+            ValueListenableBuilder<bool>(
+              valueListenable: GlassQuality.enabled,
+              builder: (context, on, _) => _SwitchRow(
+                label: '启用液态玻璃折射',
+                subtitle: '关闭后只保留模糊材质（低端机可省电、滚动更稳）。',
+                value: on,
+                onChanged: (v) => GlassQuality.enabled.value = v,
+              ),
+            ),
+            _SwitchRow(label: '降低透明度', subtitle: 'Apple 无障碍设置：玻璃变得更不透明、对比更强。', value: false, onChanged: (v) {}),
           ]),
           const SizedBox(height: 18),
           _Group(title: '歌单', children: [

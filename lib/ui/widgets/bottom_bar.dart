@@ -1,5 +1,3 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter/material.dart';
 
 import '../../data/player.dart';
@@ -7,6 +5,7 @@ import '../icons.dart';
 import '../player/player_view.dart';
 import '../theme.dart';
 import 'common.dart';
+import 'glass.dart';
 
 /// 悬浮胶囊 Tab 栏（原项目 GlasmioNavigationBarWithTrailingItem）
 /// 左侧 58dp 高的玻璃胶囊里放 4 个标签，右侧独立圆形搜索按钮。
@@ -31,87 +30,66 @@ class FloatingTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return Row(
-      children: [
-        Expanded(
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(32),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
-                child: Container(
-                  height: kBottomBarHeight,
-                  decoration: BoxDecoration(
-                    color: dark
-                        ? const Color(0xFF1C1C1E).withValues(alpha: 0.78)
-                        : Colors.white.withValues(alpha: 0.8),
-                    borderRadius: BorderRadius.circular(32),
-                    border: Border.all(
-                      color: dark ? const Color(0x1FFFFFFF) : const Color(0x12000000),
-                      width: 0.6,
-                    ),
-                  ),
-                  child: Row(
-                    children: List.generate(items.length, (i) {
-                      final selected = i == index;
-                      return Expanded(
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () => onChanged(i),
-                          child: Center(
-                            child: AnimatedOpacity(
-                              duration: const Duration(milliseconds: 180),
-                              opacity: selected ? 1 : 0.62,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(items[i].$1, size: 22, color: selected ? Accent.color.value : AppColors.label(context)),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    items[i].$2,
-                                    style: AppType.caption2.copyWith(
-                                      fontSize: 10,
-                                      color: selected ? Accent.color.value : AppColors.secondaryLabel(context),
-                                      fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-                                    ),
-                                  ),
-                                ],
+    // 导航栏与搜索按钮同处一个 LiquidGlassLayer，靠近时会像 iOS 26 那样互相融合。
+    return GlassLayer(
+      child: Row(
+        children: [
+          Expanded(
+            child: GlassInLayer(
+              height: kBottomBarHeight,
+              radius: kBottomBarHeight / 2,
+              child: Row(
+                children: List.generate(items.length, (i) {
+                  final selected = i == index;
+                  return Expanded(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => onChanged(i),
+                      child: Center(
+                        child: AnimatedOpacity(
+                          duration: const Duration(milliseconds: 180),
+                          opacity: selected ? 1 : 0.62,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(items[i].$1,
+                                  size: 22,
+                                  color: selected
+                                      ? (Theme.of(context).brightness == Brightness.dark
+                                          ? Colors.white
+                                          : Accent.color.value)
+                                      : AppColors.label(context)),
+                              const SizedBox(height: 2),
+                              Text(
+                                items[i].$2,
+                                style: AppType.caption2.copyWith(
+                                  fontSize: 10,
+                                  color: selected ? AppColors.label(context) : AppColors.secondaryLabel(context),
+                                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                                ),
                               ),
-                            ),
+                            ],
                           ),
                         ),
-                      );
-                    }),
-                  ),
-                ),
+                      ),
+                    ),
+                  );
+                }),
               ),
             ),
           ),
-        ),
-        const SizedBox(width: 12),
-        GestureDetector(
-          onTap: onSearch,
-          child: ClipOval(
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
-              child: Container(
-                width: kBottomBarHeight,
-                height: kBottomBarHeight,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: dark
-                      ? const Color(0xFF1C1C1E).withValues(alpha: 0.78)
-                      : Colors.white.withValues(alpha: 0.8),
-                  border: Border.all(color: dark ? const Color(0x1FFFFFFF) : const Color(0x12000000), width: 0.6),
-                ),
-                child: Icon(Sf.search, size: 24, color: AppColors.label(context)),
-              ),
+          const SizedBox(width: 12),
+          GestureDetector(
+            onTap: onSearch,
+            child: GlassInLayer(
+              oval: true,
+              width: kBottomBarHeight,
+              height: kBottomBarHeight,
+              child: Icon(Sf.search, size: 24, color: AppColors.label(context)),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -133,71 +111,62 @@ class MiniPlayer extends StatelessWidget {
         final dark = Theme.of(context).brightness == Brightness.dark;
         return GestureDetector(
           onTap: onTap ?? () => openPlayer(context),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(kMiniPlayerHeight / 2),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
-              child: Container(
-                height: kMiniPlayerHeight,
-                padding: const EdgeInsets.fromLTRB(4, 0, 6, 0),
-                decoration: BoxDecoration(
-                  color: dark
-                      ? const Color(0xFF2C2C2E).withValues(alpha: 0.82)
-                      : Colors.white.withValues(alpha: 0.82),
-                  borderRadius: BorderRadius.circular(kMiniPlayerHeight / 2),
-                  border: Border.all(color: dark ? const Color(0x1FFFFFFF) : const Color(0x12000000), width: 0.6),
-                ),
-                child: Row(
-                  children: [
-                    Cover(NetEaseCover.of(track), size: 36, radius: 6),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            track['name'] as String? ?? '',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppType.footnote.copyWith(fontWeight: FontWeight.w600, color: AppColors.label(context), fontSize: 13.5),
-                          ),
-                          Text(
-                            track['artist'] as String? ?? '',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppType.caption.copyWith(color: AppColors.secondaryLabel(context), fontSize: 11.5),
-                          ),
-                        ],
-                      ),
+          child: GlassSurface(
+            variant: GlassVariant.clear,
+            height: kMiniPlayerHeight,
+            radius: kMiniPlayerHeight / 2,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 6, 0),
+              child: Row(
+                children: [
+                  Cover(NetEaseCover.of(track), size: 36, radius: 6),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          track['name'] as String? ?? '',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppType.footnote.copyWith(fontWeight: FontWeight.w600, color: AppColors.label(context), fontSize: 13.5),
+                        ),
+                        Text(
+                          track['artist'] as String? ?? '',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppType.caption.copyWith(color: AppColors.secondaryLabel(context), fontSize: 11.5),
+                        ),
+                      ],
                     ),
-                    GestureDetector(
-                      onTap: e.togglePlay,
-                      behavior: HitTestBehavior.opaque,
-                      child: SizedBox(
-                        width: 38,
-                        height: 38,
-                        child: e.resolving
-                            ? const Center(child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)))
-                            : Icon(e.isPlaying ? Sf.pause : Sf.play, size: 20, color: AppColors.label(context)),
-                      ),
+                  ),
+                  GestureDetector(
+                    onTap: e.togglePlay,
+                    behavior: HitTestBehavior.opaque,
+                    child: SizedBox(
+                      width: 38,
+                      height: 38,
+                      child: e.resolving
+                          ? const Center(child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)))
+                          : Icon(e.isPlaying ? Sf.pause : Sf.play, size: 20, color: AppColors.label(context)),
                     ),
-                    GestureDetector(
-                      onTap: e.next,
-                      behavior: HitTestBehavior.opaque,
-                      child: SizedBox(
-                        width: 38,
-                        height: 38,
-                        child: Icon(Sf.forward, size: 24, color: AppColors.label(context)),
-                      ),
+                  ),
+                  GestureDetector(
+                    onTap: e.next,
+                    behavior: HitTestBehavior.opaque,
+                    child: SizedBox(
+                      width: 38,
+                      height: 38,
+                      child: Icon(Sf.forward, size: 24, color: AppColors.label(context)),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

@@ -10,6 +10,7 @@ import 'ui/search/search_page.dart';
 import 'ui/settings/settings_page.dart';
 import 'ui/theme.dart';
 import 'ui/widgets/bottom_bar.dart';
+import 'ui/widgets/glass.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,6 +34,7 @@ class _MeiloXAppState extends State<MeiloXApp> {
     SharedPreferences.getInstance().then((p) {
       final v = p.getString('theme_mode') ?? 'light';
       if (!mounted) return;
+      GlassQuality.enabled.value = p.getBool('liquid_glass') ?? true;
       setState(() {
         _themeMode = switch (v) { 'dark' => ThemeMode.dark, 'system' => ThemeMode.system, _ => ThemeMode.light };
       });
