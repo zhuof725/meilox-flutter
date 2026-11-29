@@ -108,7 +108,6 @@ class MiniPlayer extends StatelessWidget {
         final e = PlayerEngine.instance;
         final track = e.current;
         if (track == null) return const SizedBox.shrink();
-        final dark = Theme.of(context).brightness == Brightness.dark;
         return GestureDetector(
           onTap: onTap ?? () => openPlayer(context),
           child: GlassSurface(
@@ -165,8 +164,8 @@ class MiniPlayer extends StatelessWidget {
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
