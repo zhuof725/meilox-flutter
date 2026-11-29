@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:just_audio/just_audio.dart' hide PlayerState;
+import 'package:just_audio/just_audio.dart';
 
 import '../data/api.dart';
 import '../data/source_api.dart';
@@ -45,7 +45,7 @@ class PlayerEngine extends ChangeNotifier {
   String? _lastError;
 
   Stream<Duration> get positionStream => player.positionStream;
-  Stream<PlayerState> get stateStream => player.playerState;
+  Stream<dynamic> get stateStream => player.playerState;
   Stream<Duration?> get durationStream => player.durationStream;
 
   static const _timeout = Duration(seconds: 10);
