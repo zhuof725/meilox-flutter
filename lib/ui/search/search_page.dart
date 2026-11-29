@@ -5,6 +5,7 @@ import '../../data/player.dart';
 import '../detail/detail_pages.dart';
 import '../detail/playlist_page.dart';
 import '../player/player_view.dart';
+import '../icons.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/track_row.dart';

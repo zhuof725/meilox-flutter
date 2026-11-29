@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'api_key.dart';
+
 /// 「聆澜音源」播放直链服务（LX Music 音源脚本同款接口）。
 ///
 /// 原版 MeiloX 用插件里的加密 transport 从网易云官方取地址；本复刻为了让
@@ -14,7 +16,10 @@ class SourceApi {
     'LXD_API_URL',
     defaultValue: 'https://source.shiqianjiang.cn/api',
   );
-  static const String _apiKey = String.fromEnvironment('LXD_API_KEY');
+  /// 优先 `--dart-define`，否则用个人构建内置的个人密钥。
+  static String get _apiKey => const String.fromEnvironment('LXD_API_KEY').isNotEmpty
+      ? const String.fromEnvironment('LXD_API_KEY')
+      : kBuiltinSourceKey;
 
   static bool get configured => _apiKey.isNotEmpty;
 

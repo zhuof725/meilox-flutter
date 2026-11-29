@@ -141,7 +141,7 @@ class LyricData {
     }
   }
 
-  static int _roundKey(int ms) => (ms / 100) * 100;
+  static int _roundKey(int ms) => (ms ~/ 100) * 100;
 
   static Map<int, String> _parseLrcMap(String lrc) {
     final map = <int, String>{};

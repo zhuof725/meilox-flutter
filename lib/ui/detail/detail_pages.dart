@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/api.dart';
 import '../../data/player.dart';
 import '../player/player_view.dart';
+import '../icons.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/track_row.dart';

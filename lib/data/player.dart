@@ -45,7 +45,7 @@ class PlayerEngine extends ChangeNotifier {
   String? _lastError;
 
   Stream<Duration> get positionStream => player.positionStream;
-  Stream<PlayerState> get stateStream => player.playerState;
+  Stream<AudioPlayerState> get stateStream => player.playerState;
   Stream<Duration?> get durationStream => player.durationStream;
 
   static const _timeout = Duration(seconds: 10);

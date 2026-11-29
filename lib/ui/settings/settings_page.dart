@@ -4,7 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../data/player.dart';
 import '../icons.dart';
 import '../player/player_view.dart';
+import '../icons.dart';
 import '../theme.dart';
+import '../widgets/common.dart';
 
 /// 设置页（原项目 SettingScreen + 各子页）
 class SettingsPage extends StatefulWidget {
